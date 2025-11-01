@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Data Analyzer - AI Financial Risk Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/data_analyzer.css">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2>📊 Financial Data Analyzer & Risk Predictor</h2>
+        <p>Enter financial data to receive AI-powered risk assessment</p>
+    </div>
+
+    <div class="analyzer-grid">
+        <!-- Input Form -->
+        <div class="form-container">
+            <h3>Financial Information</h3>
+            <form id="risk-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="loan_amount">Loan Amount ($)</label>
+                    <input type="number" id="loan_amount" name="loan_amount" 
+                           min="1000" max="100000" step="100" value="15000" required>
+                    <small>Range: $1,000 - $100,000</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="annual_income">Annual Income ($)</label>
+                    <input type="number" id="annual_income" name="annual_income" 
+                           min="10000" max="1000000" step="1000" value="60000" required>
+                    <small>Range: $10,000 - $1,000,000</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="credit_score">Credit Score</label>
+                    <input type="number" id="credit_score" name="credit_score" 
+                           min="300" max="850" step="1" value="700" required>
+                    <small>Range: 300 - 850</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="dti">Debt-to-Income Ratio (%)</label>
+                    <input type="number" id="dti" name="dti" 
+                           min="0" max="100" step="0.1" value="25" required>
+                    <small>Range: 0% - 100%</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="employment_length">Employment Length (years)</label>
+                    <input type="number" id="employment_length" name="employment_length" 
+                           min="0" max="50" step="1" value="5" required>
+                    <small>Range: 0 - 50 years</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="loan_term">Loan Term (months)</label>
+                    <select id="loan_term" name="loan_term" required>
+                        <option value="36">36 months</option>
+                        <option value="60" selected>60 months</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="interest_rate">Interest Rate (%)</label>
+                    <input type="number" id="interest_rate" name="interest_rate" 
+                           min="0" max="35" step="0.1" value="12.5" required>
+                    <small>Range: 0% - 35%</small>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submit-btn">
+                    Analyze Risk
+                </button>
+            </form>
+        </div>
+
+        <!-- Results Display -->
+        <div class="results-container">
+            <div id="no-results" class="no-results">
+                <div class="placeholder-icon">🎯</div>
+                <h3>Enter Financial Data</h3>
+                <p>Fill out the form to receive a comprehensive risk assessment powered by XGBoost and real-time sentiment analysis.</p>
+            </div>
+
+            <div id="results" class="results" style="display: none;">
+                <!-- Risk Level Badge -->
+                <div id="risk-badge" class="risk-badge">
+                    <div class="badge-icon">⚠️</div>
+                    <div class="badge-content">
+                        <h3 id="risk-level">-</h3>
+                        <p>Risk Level</p>
+                    </div>
+                </div>
+
+                <!-- Risk Score -->
+                <div class="metric-card">
+                    <h4>Default Probability</h4>
+                    <div class="progress-bar">
+                        <div id="risk-progress" class="progress-fill"></div>
+                    </div>
+                    <p id="risk-probability" class="metric-value">-</p>
+                </div>
+
+                <!-- Confidence Score -->
+                <div class="metric-card">
+                    <h4>Model Confidence</h4>
+                    <div class="progress-bar">
+                        <div id="confidence-progress" class="progress-fill" style="background: #4CAF50;"></div>
+                    </div>
+                    <p id="confidence-score" class="metric-value">-</p>
+                </div>
+
+                <!-- Top Risk Factors -->
+                <div class="factors-card">
+                    <h4>Top Risk Factors</h4>
+                    <div id="factors-list" class="factors-list"></div>
+                </div>
+
+                <!-- Recommendation -->
+                <div class="recommendation-card">
+                    <h4>📋 Recommendation</h4>
+                    <p id="recommendation-text">-</p>
+                </div>
+
+                <!-- Visualizations -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h4>Risk Score Breakdown</h4>
+                        <canvas id="risk-chart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h4>Feature Comparison</h4>
+                        <canvas id="feature-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/js/data_analyzer.js"></script>
+{% endblock %}

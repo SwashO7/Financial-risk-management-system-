@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}News Risk Analyzer - AI Financial Risk Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/risk_analyzer.css">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2>📰 Real-Time Financial News Risk Analyzer</h2>
+        <p>Live sentiment analysis of financial news powered by AI</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div id="summary-section" class="summary-cards">
+        <div class="summary-card">
+            <div class="summary-icon">📊</div>
+            <div class="summary-content">
+                <h3 id="total-articles">-</h3>
+                <p>Total Articles</p>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">📈</div>
+            <div class="summary-content">
+                <h3 id="avg-sentiment">-</h3>
+                <p>Average Sentiment</p>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">🎯</div>
+            <div class="summary-content">
+                <h3 id="market-outlook">-</h3>
+                <p>Market Outlook</p>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <button id="refresh-btn" class="btn-refresh" onclick="refreshNews()">🔄 Refresh News</button>
+        </div>
+    </div>
+
+    <!-- Sentiment Distribution Chart -->
+    <div class="chart-container">
+        <h3>Sentiment Distribution</h3>
+        <canvas id="sentiment-chart"></canvas>
+    </div>
+
+    <!-- News Articles -->
+    <div class="news-header">
+        <h3>Latest Financial News</h3>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterNews('all')">All</button>
+            <button class="filter-btn" onclick="filterNews('Positive')">Positive</button>
+            <button class="filter-btn" onclick="filterNews('Neutral')">Neutral</button>
+            <button class="filter-btn" onclick="filterNews('Negative')">Negative</button>
+        </div>
+    </div>
+
+    <div id="news-container" class="news-container">
+        <div class="loading">Loading news articles...</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/js/risk_analyzer.js"></script>
+{% endblock %}

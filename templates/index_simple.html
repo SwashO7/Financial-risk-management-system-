@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AI Financial Risk Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4rem 2rem;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+    }
+
+    .hero h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card.disabled {
+        opacity: 0.6;
+        background: #f5f5f5;
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .notice-box {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .notice-box h3 {
+        color: #856404;
+        margin-bottom: 1rem;
+    }
+
+    .notice-box p {
+        color: #856404;
+        margin-bottom: 0.5rem;
+    }
+
+    .notice-box a {
+        color: #667eea;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2>AI-Enhanced Financial Risk Management</h2>
+        <p>Combining traditional ML with real-time data for smarter risk assessment</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem;">⚠️ Running in Simplified Mode</p>
+    </div>
+
+    <!-- Notice Box -->
+    <div class="notice-box">
+        <h3>⚠️ RAG Chatbot Currently Unavailable</h3>
+        <p><strong>Reason:</strong> PyTorch DLL initialization issue on Windows (common with Python 3.12)</p>
+        <p><strong>Features Available:</strong> News Analyzer ✓ | Risk Predictor ✓ | Chatbot ✗</p>
+        <p><strong>Quick Fix:</strong> Install <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank">Visual C++ Redistributable</a></p>
+        <p><strong>Details:</strong> See <a href="/static/PYTORCH_FIX.md">PYTORCH_FIX.md</a> for complete solutions</p>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon">📰</div>
+            <h3>Real-Time News Analysis</h3>
+            <p>Track financial news sentiment in real-time to understand market dynamics</p>
+            <a href="/risk-analyzer" class="btn btn-primary">Explore News</a>
+            <p style="margin-top: 1rem; color: #4CAF50; font-weight: 600;">✓ ACTIVE</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Risk Prediction</h3>
+            <p>XGBoost-powered risk assessment combining structured data with sentiment analysis</p>
+            <a href="/data-analyzer" class="btn btn-primary">Analyze Risk</a>
+            <p style="margin-top: 1rem; color: #4CAF50; font-weight: 600;">✓ ACTIVE</p>
+        </div>
+
+        <div class="feature-card disabled">
+            <div class="feature-icon">💬</div>
+            <h3>Smart Chatbot</h3>
+            <p>RAG-powered Q&A about financial news (requires PyTorch fix)</p>
+            <button class="btn btn-primary" style="background: #ccc; cursor: not-allowed;" disabled>
+                Coming Soon
+            </button>
+            <p style="margin-top: 1rem; color: #f44336; font-weight: 600;">✗ DISABLED</p>
+        </div>
+    </div>
+
+    <!-- Getting Started -->
+    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+        <h2 style="text-align: center; margin-bottom: 1.5rem;">🚀 Getting Started</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div>
+                <h3>1. Explore News Analysis</h3>
+                <p>Visit the <a href="/risk-analyzer">News Risk Analyzer</a> to see real-time sentiment analysis of financial news articles.</p>
+                <ul style="margin-left: 1.5rem; color: #666;">
+                    <li>View sentiment distribution charts</li>
+                    <li>Filter articles by sentiment</li>
+                    <li>See market outlook summary</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>2. Test Risk Prediction</h3>
+                <p>Use the <a href="/data-analyzer">Data Analyzer</a> to predict credit risk for different financial scenarios.</p>
+                <ul style="margin-left: 1.5rem; color: #666;">
+                    <li>Enter financial metrics</li>
+                    <li>Get ML-powered risk assessment</li>
+                    <li>View interactive visualizations</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1rem; background: #e3f2fd; border-radius: 8px;">
+            <p style="text-align: center; margin: 0;"><strong>Want the full experience?</strong> Fix the PyTorch issue to enable the RAG Chatbot!</p>
+            <p style="text-align: center; margin: 0.5rem 0 0 0;">
+                <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" class="btn btn-primary" style="display: inline-block; margin-top: 0.5rem;">
+                    Download VC++ Redistributable
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
